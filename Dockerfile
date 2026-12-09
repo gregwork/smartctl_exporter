@@ -1,10 +1,14 @@
+FROM quay.io/prometheuscommunity/smartctl-exporter:v0.15.0 AS upstream
+
+# -----------
+
 ARG ARCH="amd64"
 ARG OS="linux"
 FROM alpine:3.25 AS base
 
 RUN apk add smartmontools
 
-COPY --from=quay.io/prometheuscommunity/smartctl-exporter:v0.15.0 /bin/smartctl_exporter /bin/smartctl_exporter
+COPY --from=upstream /bin/smartctl_exporter /bin/smartctl_exporter
 
 # -----------
 
